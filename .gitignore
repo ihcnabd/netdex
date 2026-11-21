@@ -1,0 +1,10 @@
+# .gitignore
+target/
+bin/
+.settings/
+.classpath
+.project
+*.class
+*.log
+.idea/
+.vscode/
