@@ -1,0 +1,6 @@
+# src/main/resources/db.properties.example
+# Copy this file to db.properties and fill in your own values.
+db.url=jdbc:mysql://localhost:3306/netdex?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+db.user=netdex_app
+db.password=CHANGE_ME
+db.pool.size=10
