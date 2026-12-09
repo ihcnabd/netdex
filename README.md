@@ -13,18 +13,16 @@ Network and IT asset manager built with Jakarta EE, MVC and the DAO pattern. It 
 
 - Account registration with server-side validation
 - Login and logout with sessions; passwords hashed with BCrypt
-- Every page protected by an authentication filter, except login and registration
-
-**In progress**
-
-- Full CRUD on network assets: add, edit, delete, list and search
-- Rich asset forms: text, IP, MAC, numeric, email and date fields with validation
+- Every page protected by an authentication filter, except login, registration and the health check
+- Full CRUD on network assets: add, view, edit, delete
+- Rich asset form: text, choice lists, IP (IPv4/IPv6), MAC, number, email, dates and long text, all validated on the server
+- Search across name, IP, MAC, location, vendor and serial number, filters by type and status, pagination
 
 **Planned**
 
-- Subnet and IP management with duplicate detection
 - Enrichment through external APIs (MAC vendor and IP geolocation lookup)
 - Versioned REST API returning JSON, secured with API tokens
+- Subnet and IP management with duplicate detection
 
 ## Tech stack
 
