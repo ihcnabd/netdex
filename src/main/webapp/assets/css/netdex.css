@@ -1,4 +1,6 @@
 /* src/main/webapp/assets/css/netdex.css */
+/* One stylesheet for every page. It's outside WEB-INF and public (see AuthFilter) because browsers
+   must download it, including on the login page. */
 body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #1d1f23; }
 main { max-width: 380px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 8px;
        box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
@@ -16,3 +18,58 @@ button.secondary { width: auto; margin-top: 0; padding: 6px 14px; background: #5
 .switch { margin-top: 16px; font-size: .9rem; text-align: center; }
 .topbar { display: flex; justify-content: space-between; align-items: center; }
 .topbar form { margin: 0; }
+
+/* ---------- app bar (fragments/header.jspf) ---------- */
+.appbar { display: flex; align-items: center; gap: 24px; padding: 10px 24px; background: #1f2a3c; color: #fff; }
+.appbar a { color: #dfe6f2; text-decoration: none; }
+.appbar a:hover { color: #fff; }
+.appbar .brand { font-weight: 700; font-size: 1.1rem; color: #fff; }
+.appbar nav { display: flex; gap: 18px; flex: 1; }
+.appbar .who { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+.appbar .who form { margin: 0; }
+
+/* ---------- wider pages ---------- */
+main.wide { max-width: 1040px; margin-top: 28px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+a.button, button.inline { display: inline-block; width: auto; margin-top: 0; padding: 8px 14px; border-radius: 4px;
+                          background: #1f4e9c; color: #fff; font-weight: 600; text-decoration: none; }
+button.danger { width: auto; margin-top: 0; padding: 8px 14px; background: #b3261e; }
+
+/* ---------- home cards ---------- */
+.cards { display: flex; gap: 16px; margin-top: 16px; }
+.card { flex: 1; display: flex; flex-direction: column; padding: 18px; border: 1px solid #dde1e7; border-radius: 8px;
+        text-decoration: none; color: inherit; }
+.card:hover { border-color: #1f4e9c; }
+.card-number { font-size: 2rem; font-weight: 700; color: #1f4e9c; }
+.card-label { color: #5b616b; }
+
+/* ---------- list: filters, table, pager ---------- */
+.filters { display: flex; gap: 8px; align-items: center; margin: 16px 0; flex-wrap: wrap; }
+.filters input { flex: 1; min-width: 220px; margin-top: 0; }
+.filters select { padding: 8px; border: 1px solid #c4c8cf; border-radius: 4px; }
+table.data { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.data th { text-align: left; padding: 8px; border-bottom: 2px solid #dde1e7; color: #5b616b; }
+table.data td { padding: 8px; border-bottom: 1px solid #eceef2; }
+table.data tr:hover td { background: #f7f8fa; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .78rem; font-weight: 600; }
+.badge-ACTIVE { background: #e5f4e4; color: #1e5b1d; }
+.badge-INACTIVE { background: #fbebeb; color: #b3261e; }
+.badge-MAINTENANCE { background: #f9eeda; color: #8a5a00; }
+.pager { display: flex; justify-content: space-between; margin-top: 14px; color: #5b616b; font-size: .9rem; }
+.pager-links { display: flex; gap: 14px; }
+.empty { color: #5b616b; padding: 24px 0; }
+
+/* ---------- detail page ---------- */
+dl.details { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; margin: 18px 0; }
+dl.details dt { color: #5b616b; font-weight: 600; }
+dl.details dd { margin: 0; }
+dd.notes { white-space: pre-wrap; }
+.actions { display: flex; gap: 10px; align-items: center; }
+.actions form { margin: 0; }
+
+/* ---------- device form ---------- */
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.grid-form .full { grid-column: 1 / -1; }
+.grid-form select, .grid-form textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px;
+                                         border: 1px solid #c4c8cf; border-radius: 4px; font: inherit; }

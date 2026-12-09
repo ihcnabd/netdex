@@ -1,0 +1,23 @@
+<%-- src/main/webapp/WEB-INF/views/fragments/header.jspf --%>
+<%--
+  The top bar shown on every page of a logged-in user: app name, menu, who is logged in, logout.
+  It is a FRAGMENT (.jspf): pasted into each page at compile time with
+      <%@ include file="/WEB-INF/views/fragments/header.jspf" %>
+  so the menu is written once. It uses the "c" tags declared by the page that includes it.
+--%>
+<header class="appbar">
+    <a class="brand" href="${pageContext.request.contextPath}/home">netdex</a>
+    <nav>
+        <a href="${pageContext.request.contextPath}/home">Home</a>
+        <a href="${pageContext.request.contextPath}/devices">Devices</a>
+        <a href="${pageContext.request.contextPath}/devices/new">Add device</a>
+    </nav>
+    <div class="who">
+        <%-- sessionScope.currentUser = the User stored in the session at login (LoginServlet) --%>
+        <span><c:out value="${sessionScope.currentUser.username}"/></span>
+        <%-- Logout is a POST form, never a link: another site can't log you out with a simple GET --%>
+        <form method="post" action="${pageContext.request.contextPath}/logout">
+            <button type="submit" class="secondary">Log out</button>
+        </form>
+    </div>
+</header>
