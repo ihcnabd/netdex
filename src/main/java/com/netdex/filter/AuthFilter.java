@@ -22,7 +22,8 @@ public class AuthFilter extends HttpFilter {
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
             throws IOException, ServletException {
-        String path = req.getRequestURI().substring(req.getContextPath().length());
+        // Servlet path + path info: already decoded and normalized by Tomcat (no "/assets/../home" tricks).
+        String path = req.getServletPath() + (req.getPathInfo() == null ? "" : req.getPathInfo());
 
         if (PUBLIC_PATHS.contains(path) || path.startsWith(PUBLIC_PREFIX)) {
             chain.doFilter(req, resp);

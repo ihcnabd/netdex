@@ -5,13 +5,23 @@
 ![Tomcat](https://img.shields.io/badge/Tomcat-10.1-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-Network and IT asset manager built with Jakarta EE, MVC and the DAO pattern. It keeps a structured inventory of devices, IP addresses, subnets and maintenance records, and exposes the same data through a REST API.
+Network and IT asset manager built with Jakarta EE, MVC and the DAO pattern. It keeps a structured inventory of devices, IP addresses, subnets and maintenance records, and will expose the same data through a REST API.
 
 ## Features
 
-- Authentication with hashed passwords and session-protected pages
+**Done**
+
+- Account registration with server-side validation
+- Login and logout with sessions; passwords hashed with BCrypt
+- Every page protected by an authentication filter, except login and registration
+
+**In progress**
+
 - Full CRUD on network assets: add, edit, delete, list and search
 - Rich asset forms: text, IP, MAC, numeric, email and date fields with validation
+
+**Planned**
+
 - Subnet and IP management with duplicate detection
 - Enrichment through external APIs (MAC vendor and IP geolocation lookup)
 - Versioned REST API returning JSON, secured with API tokens
@@ -80,7 +90,7 @@ mvn clean package
 
 Deploy `target/netdex.war` to the `webapps` folder of any Tomcat 10.1 instance.
 
-## REST API
+## REST API (planned)
 
 Base path: `/api/v1`. Responses are JSON. Requests are authenticated with an API token sent in the `Authorization` header.
 
