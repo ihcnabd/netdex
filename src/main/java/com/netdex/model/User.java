@@ -4,6 +4,13 @@ package com.netdex.model;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+/**
+ * An account of the application: one row of the {@code users} table as a Java object (POJO).
+ *
+ * <p>It holds {@code passwordHash}, never a password. After login the hash is removed and the
+ * object is stored in the session. {@link Serializable} lets Tomcat save sessions to disk when it
+ * restarts, so users stay logged in.</p>
+ */
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -7,14 +7,19 @@
   <groupId>com.netdex</groupId>
   <artifactId>netdex</artifactId>
   <version>1.0-SNAPSHOT</version>
+  <!-- war = a Web ARchive any servlet container (Tomcat) can deploy, not a plain .jar -->
   <packaging>war</packaging>
   <name>netdex</name>
 
+  <!-- Compile for Java 21; read source files as UTF-8 -->
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <!-- The libraries Maven downloads from Maven Central.
+       scope "provided" = needed to compile, but Tomcat already has it at runtime, so it's not packaged in the WAR.
+       no scope (compile) = packaged in WEB-INF/lib. -->
   <dependencies>
     <dependency>
       <groupId>jakarta.servlet</groupId>
@@ -28,6 +33,7 @@
       <version>3.1.1</version>
       <scope>provided</scope>
     </dependency>
+    <!-- JSTL: Tomcat does NOT ship it, so the app brings the API and its implementation -->
     <dependency>
       <groupId>jakarta.servlet.jsp.jstl</groupId>
       <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -38,21 +44,25 @@
       <artifactId>jakarta.servlet.jsp.jstl</artifactId>
       <version>3.0.1</version>
     </dependency>
+    <!-- MySQL's JDBC driver: lets Java talk to MySQL -->
     <dependency>
       <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
       <version>9.1.0</version>
     </dependency>
+    <!-- HikariCP: the database connection pool -->
     <dependency>
       <groupId>com.zaxxer</groupId>
       <artifactId>HikariCP</artifactId>
       <version>6.2.1</version>
     </dependency>
+    <!-- jBCrypt: password hashing -->
     <dependency>
       <groupId>org.mindrot</groupId>
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
     </dependency>
+    <!-- Prints HikariCP's log messages to the console -->
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
@@ -61,6 +71,7 @@
   </dependencies>
 
   <build>
+    <!-- target/netdex.war → deployed under the context root /netdex -->
     <finalName>netdex</finalName>
     <plugins>
       <plugin>
@@ -68,6 +79,7 @@
         <artifactId>maven-war-plugin</artifactId>
         <version>3.4.0</version>
         <configuration>
+          <!-- No web.xml needed: servlets and the filter are declared with annotations (@WebServlet, @WebFilter) -->
           <failOnMissingWebXml>false</failOnMissingWebXml>
         </configuration>
       </plugin>

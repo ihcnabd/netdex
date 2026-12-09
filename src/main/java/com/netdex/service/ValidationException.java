@@ -4,6 +4,11 @@ package com.netdex.service;
 import java.util.Collections;
 import java.util.Map;
 
+/**
+ * "The input is wrong." Thrown by services, caught by controllers, which show the form again.
+ * Carries one message per field ({@code "macAddress" → "Enter a valid MAC address"}) so the page can
+ * show each message under its own field.
+ */
 public class ValidationException extends RuntimeException {
 
     private final Map<String, String> errors;

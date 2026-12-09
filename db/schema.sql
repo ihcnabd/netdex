@@ -1,9 +1,16 @@
 -- db/schema.sql
+-- Creates the netdex database and its tables. Safe to run twice (IF NOT EXISTS).
+-- Run it in DBeaver: open the file, then Alt+X (run the whole script).
+
+-- utf8mb4: stores every Unicode character (Arabic, accents, emoji).
+-- utf8mb4_unicode_ci: how text is compared; "ci" = case-insensitive ("Router" = "router").
 CREATE DATABASE IF NOT EXISTS netdex
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE netdex;
 
+-- Accounts. password_hash holds a BCrypt hash (60 characters), never the password itself.
+-- UNIQUE on username and email: MySQL itself refuses duplicates, even if the Java code had a bug.
 CREATE TABLE IF NOT EXISTS users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
@@ -12,6 +19,11 @@ CREATE TABLE IF NOT EXISTS users (
   created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- The network inventory. Each column type is one of the "many data types" of the device form:
+--   VARCHAR (text), ENUM (choice list), INT (number), DATE (dates), TEXT (long text),
+--   ip_address VARCHAR(45) (longest IPv6 text), mac_address CHAR(17) (always AA:BB:CC:DD:EE:FF).
+-- Columns without NOT NULL are optional. The INDEX on ip_address makes searches by IP fast;
+-- UNIQUE columns (mac_address) get an index automatically.
 CREATE TABLE IF NOT EXISTS devices (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   name            VARCHAR(100) NOT NULL,

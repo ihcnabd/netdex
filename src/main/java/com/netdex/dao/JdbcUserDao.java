@@ -11,7 +11,16 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Optional;
 
+/**
+ * The JDBC implementation of {@link UserDao}: the only class that writes SQL for users.
+ *
+ * <p>Same rules as {@code JdbcDeviceDao}: connections from the pool, try-with-resources to close
+ * everything, {@code ?} placeholders for every value (no SQL injection), and SQLException wrapped
+ * in {@link DataAccessException}.</p>
+ */
 public class JdbcUserDao implements UserDao {
+
+    // SQL kept in constants: easy to read and review in one place.
 
     private static final String FIND_BY_USERNAME =
             "SELECT id, username, email, password_hash, created_at FROM users WHERE username = ?";
@@ -26,9 +35,9 @@ public class JdbcUserDao implements UserDao {
     public Optional<User> findByUsername(String username) {
         try (Connection con = Database.getConnection();
              PreparedStatement ps = con.prepareStatement(FIND_BY_USERNAME)) {
-            ps.setString(1, username);
+            ps.setString(1, username);   // fills the first ?: sent separately from the SQL, so it's only data
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
+                if (rs.next()) {           // a row exists → this username is registered
                     return Optional.of(mapRow(rs));
                 }
                 return Optional.empty();
@@ -50,12 +59,13 @@ public class JdbcUserDao implements UserDao {
 
     @Override
     public int insert(User user) {
+        // RETURN_GENERATED_KEYS: ask MySQL for the id it creates with AUTO_INCREMENT
         try (Connection con = Database.getConnection();
              PreparedStatement ps = con.prepareStatement(INSERT, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, user.getUsername());
             ps.setString(2, user.getEmail());
             ps.setString(3, user.getPasswordHash());
-            ps.executeUpdate();
+            ps.executeUpdate();            // executeUpdate for INSERT/UPDATE/DELETE, executeQuery for SELECT
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 keys.next();
                 int id = keys.getInt(1);
@@ -67,6 +77,7 @@ public class JdbcUserDao implements UserDao {
         }
     }
 
+    /** Shared by existsByUsername/existsByEmail: true if the SELECT returns at least one row. */
     private boolean exists(String sql, String value) {
         try (Connection con = Database.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -79,6 +90,7 @@ public class JdbcUserDao implements UserDao {
         }
     }
 
+    /** Turns the current row into a User object (the table world → the object world). */
     private User mapRow(ResultSet rs) throws SQLException {
         User user = new User();
         user.setId(rs.getInt("id"));

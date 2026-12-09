@@ -1,5 +1,15 @@
 # src/main/resources/db.properties.example
 # Copy this file to db.properties and fill in your own values.
+# db.properties is listed in .gitignore: the real password never goes to GitHub, only this template.
+# Database.java reads it from the classpath (it ends up in WEB-INF/classes).
+#
+# db.url: jdbc:mysql://HOST:PORT/DATABASE?options. Changing HOST is all it takes to move MySQL to another machine.
+#   allowPublicKeyRetrieval=true  MySQL 8 secures the password exchange with a key; without SSL the driver
+#                                 must be allowed to fetch it (fine on your own machine)
+#   useSSL=false                  no encryption between app and database (both on the same machine)
+#   serverTimezone=UTC            dates converted the same way on both sides
+# db.user: a restricted MySQL user with rights on the netdex database only, never root.
+# db.pool.size: the most connections HikariCP keeps open at once.
 db.url=jdbc:mysql://localhost:3306/netdex?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
 db.user=netdex_app
 db.password=CHANGE_ME

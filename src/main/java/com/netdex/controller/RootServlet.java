@@ -8,6 +8,12 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
+/**
+ * The bare address {@code http://localhost:8080/netdex/} → redirect to {@code /home}.
+ *
+ * <p>The empty pattern {@code ""} matches exactly the application's root. Logged-out visitors never
+ * reach this servlet: {@code AuthFilter} sends them to {@code /login} first.</p>
+ */
 @WebServlet("")
 public class RootServlet extends HttpServlet {
 

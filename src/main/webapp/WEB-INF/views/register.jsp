@@ -1,4 +1,9 @@
 <%-- src/main/webapp/WEB-INF/views/register.jsp --%>
+<%--
+  The registration form. Reached only through RegisterServlet. After a failed submit, the servlet sends:
+    errors    Map field → message (one per wrong field)
+    username, email   the values typed, to refill the form (passwords are never sent back)
+--%>
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
@@ -15,6 +20,7 @@
     <form method="post" action="${pageContext.request.contextPath}/register" novalidate>
         <label for="username">Username</label>
         <input id="username" name="username" value="<c:out value='${username}'/>" required>
+        <%-- errors.username reads the "username" key of the errors map --%>
         <c:if test="${not empty errors.username}">
             <div class="error"><c:out value="${errors.username}"/></div>
         </c:if>
