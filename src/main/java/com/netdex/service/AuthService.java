@@ -8,6 +8,7 @@ import org.mindrot.jbcrypt.BCrypt;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 public class AuthService {
@@ -17,6 +18,9 @@ public class AuthService {
     private static final int PASSWORD_MIN = 8;
     private static final int PASSWORD_MAX = 72;
     private static final int BCRYPT_COST = 12;
+
+    // Used when the username doesn't exist, so a failed login always takes the same time.
+    private static final String DUMMY_HASH = BCrypt.hashpw("not-a-real-password", BCrypt.gensalt(BCRYPT_COST));
 
     private final UserDao userDao;
 
@@ -58,5 +62,26 @@ public class AuthService {
         User user = new User(username, email, hash);
         userDao.insert(user);
         return user;
+    }
+
+    public Optional<User> login(String username, String password) {
+        username = username == null ? "" : username.trim();
+        password = password == null ? "" : password;
+
+        if (username.isEmpty() || password.isEmpty() || password.length() > PASSWORD_MAX) {
+            return Optional.empty();
+        }
+
+        Optional<User> found = userDao.findByUsername(username);
+        String hash = found.map(User::getPasswordHash).orElse(DUMMY_HASH);
+        boolean matches = BCrypt.checkpw(password, hash);
+
+        if (found.isEmpty() || !matches) {
+            return Optional.empty();
+        }
+
+        User user = found.get();
+        user.setPasswordHash(null);
+        return Optional.of(user);
     }
 }

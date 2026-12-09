@@ -1,9 +1,12 @@
 // src/main/java/com/netdex/model/User.java
 package com.netdex.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class User {
+public class User implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String username;

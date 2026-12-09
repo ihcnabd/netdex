@@ -26,9 +26,6 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (req.getParameter("created") != null) {
-            req.setAttribute("created", true);
-        }
         req.getRequestDispatcher(VIEW).forward(req, resp);
     }
 
@@ -42,7 +39,7 @@ public class RegisterServlet extends HttpServlet {
 
         try {
             authService.register(username, email, password, confirmPassword);
-            resp.sendRedirect(req.getContextPath() + "/register?created");
+            resp.sendRedirect(req.getContextPath() + "/login?registered");
         } catch (ValidationException e) {
             req.setAttribute("errors", e.getErrors());
             req.setAttribute("username", username);
